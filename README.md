@@ -25,12 +25,14 @@ cd spring-ops-admin-lab
 docker compose up --build
 ```
 
-Open **http://localhost:3000**. Nginx proxies `/api` and `/actuator` to the Spring API container (no CORS setup required).
+Open **http://localhost:3002**. Nginx proxies `/api` and `/actuator` to the Spring API container (no CORS setup required).
+
+**Port note:** Admin UI is on `:3002` (avoids conflict with Grafana defaults on `:3000` and P3 Grafana on `:3001`). The Spring API inside Compose is not published on the host; only the admin nginx port is exposed.
 
 Health check:
 
 ```bash
-curl http://localhost:3000/actuator/health
+curl http://localhost:3002/actuator/health
 ```
 
 ---
@@ -71,4 +73,10 @@ No auth, no MERN stack, no `portfolio-preview.html`.
 
 ## Honest scope note
 
-This is a portfolio reference, not a production admin product. The React layer stays intentionally small so reviewers can focus on the Spring API and measured performance work in P1.
+This is a portfolio reference, not a production admin product. The React layer stays intentionally small so reviewers can focus on the Spring API and measured performance work in [P1 spring-perf-rescue-lab](https://github.com/muhammadahmed-01/spring-perf-rescue-lab).
+
+---
+
+## Proposal hook
+
+"API ships first; admin is ops visibility only. Run `docker compose up --build`, open :3002, verify health and the query-count chart: https://github.com/muhammadahmed-01/spring-ops-admin-lab"

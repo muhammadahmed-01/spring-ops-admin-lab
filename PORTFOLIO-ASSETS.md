@@ -18,7 +18,7 @@ Alternative (shorter):
 
 Clients ask for "full stack" but really need the API fixed first and a small admin to prove it. This piece reuses my P1 ORM performance lab and adds one filter form, one orders table, and one chart (live SQL counts vs k6 p95).
 
-Measured on the shared seed: **111 queries/request down to 1**; k6 p95 **1,605 ms vs 696 ms**. Docker Compose: postgres + Spring API + nginx React admin on port 3000.
+Measured on the shared seed: **111 queries/request down to 1**; k6 p95 **1,605 ms vs 696 ms**. Docker Compose: postgres + Spring API + nginx React admin on port 3002.
 
 ---
 
@@ -30,7 +30,7 @@ Measured on the shared seed: **111 queries/request down to 1**; k6 p95 **1,605 m
 | 2 | `docs/screenshots/query-chart.png` | Live stats vs k6 p95: buggy 111 queries, fixed 1 |
 | 3 | P1 `docs/images/query-count-comparison.png` | Root cause proof from the underlying API case study |
 
-Capture screenshots after `docker compose up --build` at http://localhost:3000.
+Capture screenshots after `docker compose up --build` at http://localhost:3002.
 
 ---
 
@@ -54,4 +54,4 @@ Thin React admin on Spring Boot orders API. One filter, one table, one chart. Re
 
 ## Excluded artifacts (never add)
 
-- `docs/portfolio-preview.html` — use README, `docs/screenshots/`, and this file instead
+- `docs/portfolio-preview.html`: use README, `docs/screenshots/`, and this file instead

@@ -28,7 +28,7 @@ The React layer is deliberately thin (~90% of behavior stays in Spring Boot + Po
 "API ships first; admin is ops visibility only. Sample: spring-ops-admin-lab on top of my measured P1 ORM rescue repo."
 
 **Risk reduction:**
-"Run `docker compose up --build`, open :3000, verify health UP and the query-count chart before we scope your admin screens."
+"Run `docker compose up --build`, open :3002, verify health UP and the query-count chart before we scope your admin screens."
 
 **Full-stack without MERN bait:**
 "Spring Boot + PostgreSQL backend, thin Vite React admin, nginx proxy. No auth cosplay, no portfolio HTML page."

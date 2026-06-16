@@ -28,7 +28,7 @@ services:
   admin:
     build: ./admin
     ports:
-      - "3000:80"
+      - "3002:80"
     depends_on:
       - api
 

@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: perf_lab
+      POSTGRES_USER: perf
+      POSTGRES_PASSWORD: perf
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U perf -d perf_lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ../spring-perf-rescue-lab
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/perf_lab
+      SPRING_DATASOURCE_USERNAME: perf
+      SPRING_DATASOURCE_PASSWORD: perf
+      APP_SEED_ENABLED: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  admin:
+    build: ./admin
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:

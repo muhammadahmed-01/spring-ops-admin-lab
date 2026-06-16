@@ -1,0 +1,5 @@
+{
+  "source": "spring-perf-rescue-lab load/results (100 VUs, 100k iterations, Jun 16 2026)",
+  "buggy": { "p95_ms": 1605, "query_count": 111 },
+  "fixed": { "p95_ms": 696, "query_count": 1 }
+}

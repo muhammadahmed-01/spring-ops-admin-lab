@@ -1,0 +1,27 @@
+---
+description: Always run the agent skill pipeline on every task in this repo
+alwaysApply: true
+---
+
+# Agent pipeline (this repo)
+
+On **every task** in `spring-ops-admin-lab`, run this sequence before marking work done:
+
+```
+minimal-diff → implement → humanize-code → copywriting → humanize-final → verify-delivery
+```
+
+Read and apply each skill from `~/.cursor/skills-cursor/` when the step applies.
+
+## Excluded artifacts (never add)
+
+- `docs/portfolio-preview.html` — use README metrics tables, `docs/screenshots/`, and `PORTFOLIO-ASSETS.md` instead
+
+## Repo constraints (always)
+
+- No em dashes in client-facing copy
+- Backend owns ~90%; React is ops visibility only
+- Metrics must trace to P1 benchmarks or live stats endpoints
+- No auth, no MERN positioning, no portfolio-preview HTML
+- Prefer surgical line edits over full rewrites
+- Verification path: `docker compose up --build` from repo root, admin on :3000
